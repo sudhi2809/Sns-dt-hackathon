@@ -1,0 +1,513 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #0b0f1a;
+  color: #eaeaea;
+  scroll-behavior: smooth;
+}
+
+.section {
+  min-height: 100vh;
+  padding: 80px 10%;
+}
+
+h1, h2 {
+  margin-bottom: 20px;
+}
+
+.home {
+  background: radial-gradient(circle at top, #141b3a, #05060d);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header span {
+  color: #4fd1ff;
+}
+
+.login-btn {
+  background: transparent;
+  border: 1px solid #4fd1ff;
+  color: #4fd1ff;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.home-content {
+  text-align: center;
+  margin-top: 80px;
+}
+
+.stats, .grid-3, .grid-4, .grid-5, .two-cards {
+  display: grid;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.stats, .two-cards { grid-template-columns: repeat(3,1fr); }
+.grid-3 { grid-template-columns: repeat(3,1fr); }
+.grid-4 { grid-template-columns: repeat(4,1fr); }
+.grid-5 { grid-template-columns: repeat(5,1fr); }
+
+.card {
+  background: #121a3a;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.highlight {
+  border: 1px solid #4fd1ff;
+}
+
+.highlight-box {
+  background: #101a33;
+  border-left: 4px solid #4fd1ff;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.actions button {
+  margin: 10px;
+}
+
+.primary {
+  background: #4fd1ff;
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 25px;
+  border: none;
+}
+
+.secondary {
+  background: transparent;
+  color: #4fd1ff;
+  border: 1px solid #4fd1ff;
+  padding: 12px 24px;
+  border-radius: 25px;
+}
+
+.big {
+  font-size: 20px;
+  padding: 16px 40px;
+}
+
+.center {
+  text-align: center;
+}
+
+.dot-nav {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.dot-nav a {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 10px 0;
+  background: #555;
+  border-radius: 50%;
+}
+/* ROADMAP TIMELINE */
+.roadmap {
+  position: relative;
+  margin-top: 60px;
+  padding-left: 40px;
+}
+
+.roadmap::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(#4fd1ff, #1c2a6e);
+  border-radius: 10px;
+}
+
+.roadmap-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.roadmap-item .circle {
+  width: 36px;
+  height: 36px;
+  background: #121a3a;
+  border: 3px solid #4fd1ff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  font-size: 16px;
+  z-index: 1;
+}
+
+.roadmap-item .content {
+  margin-left: 30px;
+  background: #121a3a;
+  padding: 20px 24px;
+  border-radius: 16px;
+  width: 100%;
+}
+
+.roadmap-item h3 {
+  margin-bottom: 5px;
+  color: #4fd1ff;
+}
+
+.roadmap-item p {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.roadmap-item span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Status Colors */
+.completed .circle {
+  background: #1e8f5a;
+  border-color: #1e8f5a;
+}
+
+.active .circle {
+  background: #4fd1ff;
+  color: #000;
+}
+
+.upcoming .circle {
+  background: #121a3a;
+  border-color: #888;
+}
+/* TRACKS SECTION */
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.track-card {
+  background: linear-gradient(180deg, #121a3a, #0b1028);
+  padding: 26px;
+  border-radius: 18px;
+  border: 1px solid #1e2a5a;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.track-card h3 {
+  color: #4fd1ff;
+  margin-bottom: 10px;
+}
+
+.track-card p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.track-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.track-card ul li {
+  font-size: 14px;
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 16px;
+}
+
+.track-card ul li::before {
+  content: "•";
+  color: #4fd1ff;
+  position: absolute;
+  left: 0;
+}
+
+.track-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(79, 209, 255, 0.15);
+}
+
+/* Highlighted Track */
+.highlight-track {
+  border: 1px solid #4fd1ff;
+  box-shadow: 0 0 25px rgba(79, 209, 255, 0.25);
+}
+/* ---------- OVERVIEW SECTION ---------- */
+.overview-section {
+  padding: 80px 10%;
+  background: transparent;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.6rem;
+  margin-bottom: 50px;
+  color: #4fd1ff;
+}
+
+/* GRID */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+/* CARD */
+.overview-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  padding: 30px;
+  text-align: left;
+  border: 1px solid rgba(79, 209, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+.overview-card h3 {
+  color: #ffffff;
+  margin-bottom: 18px;
+  font-size: 1.4rem;
+}
+
+/* BULLETS */
+.overview-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.overview-card ul li {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 22px;
+}
+
+.overview-card ul li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: #4fd1ff;
+}
+
+/* HIGHLIGHT CARD */
+.overview-card.highlight {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow:
+    0 0 25px rgba(79, 209, 255, 0.4),
+    inset 0 0 15px rgba(79, 209, 255, 0.2);
+}
+
+.impact-list li {
+  font-size: 1rem;
+  padding-left: 0;
+}
+
+.impact-list li::before {
+  content: "";
+}
+}
+
+/* JUDGING */
+.judging-main {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.score {
+  background: #121a3a;
+  padding: 20px 30px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 28px;
+  color: #4fd1ff;
+}
+
+.score span {
+  display: block;
+  font-size: 14px;
+  color: #fff;
+}
+
+.judging-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 20px;
+}
+
+.judge-card {
+  background: #121a3a;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+/* SUBMISSION */
+.submission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 25px;
+}
+
+.submit-card {
+  background: linear-gradient(180deg,#121a3a,#0b1028);
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #1e2a5a;
+}
+
+/* FOOTER */
+.footer {
+  background: #05060d;
+  padding: 50px 10%;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 30px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+/* ---------- GLOBAL NEON GLOW ---------- */
+:root {
+  --neon-blue: #4fd1ff;
+  --neon-purple: #8b5cf6;
+}
+
+/* Neon text glow for headings */
+h1, h2 {
+  text-shadow:
+    0 0 10px rgba(79, 209, 255, 0.35),
+    0 0 20px rgba(79, 209, 255, 0.15);
+}
+
+/* ---------- NEON BUTTONS ---------- */
+.primary {
+  box-shadow:
+    0 0 10px rgba(79, 209, 255, 0.6),
+    0 0 25px rgba(79, 209, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.primary:hover {
+  box-shadow:
+    0 0 15px rgba(79, 209, 255, 0.9),
+    0 0 40px rgba(79, 209, 255, 0.7);
+  transform: scale(1.05);
+}
+
+.secondary:hover {
+  box-shadow:
+    0 0 15px rgba(79, 209, 255, 0.6);
+}
+
+/* ---------- NEON CARDS ---------- */
+.card,
+.track-card,
+.overview-card,
+.judge-card,
+.submit-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover,
+.track-card:hover,
+.overview-card:hover,
+.judge-card:hover,
+.submit-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 20px rgba(79, 209, 255, 0.25),
+    0 0 40px rgba(79, 209, 255, 0.15);
+}
+
+/* Neon border on highlighted cards */
+.highlight,
+.highlight-track,
+.highlight-box {
+  box-shadow:
+    0 0 25px rgba(79, 209, 255, 0.45),
+    inset 0 0 15px rgba(79, 209, 255, 0.25);
+}
+
+/* ---------- ROADMAP NEON EFFECT ---------- */
+.roadmap::before {
+  box-shadow:
+    0 0 20px rgba(79, 209, 255, 0.6);
+}
+
+.roadmap-item .circle {
+  box-shadow:
+    0 0 12px rgba(79, 209, 255, 0.8),
+    0 0 30px rgba(79, 209, 255, 0.4);
+}
+
+/* Active roadmap step stronger glow */
+.roadmap-item.active .circle {
+  box-shadow:
+    0 0 18px rgba(79, 209, 255, 1),
+    0 0 45px rgba(79, 209, 255, 0.8);
+}
+
+/* ---------- SIDE DOT NAV NEON ---------- */
+.dot-nav a {
+  box-shadow: 0 0 8px rgba(79, 209, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.dot-nav a:hover {
+  background: var(--neon-blue);
+  box-shadow:
+    0 0 15px rgba(79, 209, 255, 1),
+    0 0 35px rgba(79, 209, 255, 0.8);
+}
+
+/* ---------- FOOTER NEON ---------- */
+.footer h3, .footer h4 {
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px rgba(79, 209, 255, 0.4);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(79,209,255,0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(139,92,246,0.08), transparent 40%);
+  z-index: -1;
+}
